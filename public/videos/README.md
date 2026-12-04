@@ -1,7 +1,5 @@
-Place project demo videos here with these filenames:
+Project walkthrough videos:
 
-- learnify-demo.mp4
+- Learnify-demo.mp4
 - sotima-demo.mp4
-- erp-chatbot-demo.mp4
-
-The Projects section will load them automatically.
+Videos are loaded when visitors choose to play them.

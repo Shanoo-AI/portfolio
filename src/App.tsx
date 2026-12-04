@@ -1,83 +1,25 @@
-import { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState } from 'react';
+import { ArrowUpRight, Github, Linkedin, Menu, X, Play, Download } from 'lucide-react';
 
-import CustomCursor from '@/components/CustomCursor';
-import Navigation from '@/sections/Navigation';
-import Hero from '@/sections/Hero';
-import About from '@/sections/About';
-import Experience from '@/sections/Experience';
-import Skills from '@/sections/Skills';
-import Projects from '@/sections/Projects';
-import Contact from '@/sections/Contact';
-import Footer from '@/sections/Footer';
-
-gsap.registerPlugin(ScrollTrigger);
-
+const resume = '/Muhammad-Soban-Bashir-Resume.pdf';
+const projects = [
+  { name: 'Smart Patwari', type: 'Intelligent land records RAG system', status: 'Deployment ready', intro: 'Making complex land records easier to navigate through contextual questions and answers.', problem: 'Legal property documents and training material can be difficult to search and interpret manually.', contribution: 'Built the RAG ingestion pipeline and FastAPI endpoints for a context-aware chatbot.', outcome: 'Indexed 30+ legal documents, 25+ training manuals and 100+ FAQs; reported 75% intent matching on localized land-record queries.', stack: 'Python · FastAPI · RAG · Vector databases · LLMs', flow: ['Documents', 'RAG pipeline', 'Vector retrieval', 'LLM response'] },
+  { name: 'Learnify', type: 'AI-powered academic SaaS', status: 'Live production', intro: 'Learning tools that turn course materials into searchable knowledge and personalized assessments.', problem: 'Students need a practical way to find information in course materials and practice across subjects.', contribution: 'Built document retrieval and quiz-generation workflows using Gemini and Groq, plus a React student performance dashboard.', outcome: '15+ initial beta users; reported sub-300ms vector retrieval and analytics across 4+ subjects.', stack: 'Python · FastAPI / Flask · ChromaDB · React · Gemini · Groq', flow: ['Course materials', 'ChromaDB', 'AI workflows', 'Quizzes & analytics'], url: 'https://learnify-one-omega.vercel.app', video: '/videos/Learnify-demo.mp4' },
+  { name: 'Sotima', type: 'Multi-tenant data & POS system', status: 'Live production', intro: 'A business platform for tenant-isolated retail data, point of sale and operational insights.', problem: 'Retail teams need a unified view of sales, inventory and business performance.', contribution: 'Deployed an asynchronous FastAPI backend, structured tenant-isolated MongoDB schemas with JWT, and developed a KPI dashboard.', outcome: 'Designed for 500+ daily POS transactions on a 512 MB RAM, 1 vCPU deployment; this is capacity, not reported usage.', stack: 'FastAPI · React · MongoDB · Motor · JWT', flow: ['React client', 'FastAPI & JWT', 'Tenant isolation', 'MongoDB & analytics'], url: 'https://sotima-saas-1.onrender.com', video: '/videos/sotima-demo.mp4' },
+  { name: 'ZJ E-Commerce', type: 'Cloud deployment & backend architecture', status: 'Live production', intro: 'Production infrastructure and a database-backed API for an e-commerce store.', problem: 'The store needed a deployed backend and reliable routing to its data layer.', contribution: 'Architected and deployed the Node.js backend on Oracle Cloud, configured Nginx and DNS, and managed data with Prisma and PostgreSQL.', outcome: 'Production backend deployed on an Oracle Cloud compute instance.', stack: 'Node.js · Prisma · PostgreSQL · Oracle Cloud · Nginx', flow: ['Client', 'Nginx', 'Node.js API', 'Prisma & PostgreSQL'] },
+];
+const skills = [ ['AI & machine learning', 'RAG, LLMs, Gemini, Groq, ChromaDB, scikit-learn, agentic workflows'], ['Backend engineering', 'Python, FastAPI, Flask, Node.js, REST APIs, JWT, Oracle APEX'], ['Databases & data', 'PostgreSQL, MongoDB, SQL, Motor, PyMongo, Prisma ORM'], ['Frontend', 'React, JavaScript, HTML, CSS, Tailwind CSS, analytics dashboards'], ['Cloud & deployment', 'Oracle Cloud Infrastructure, Nginx, DNS configuration'] ];
+function Demo({src, name}: {src: string; name: string}) { const [playing, setPlaying] = useState(false); return playing ? <video className="demo-video" controls autoPlay playsInline preload="none" src={src} aria-label={`${name} demonstration`} /> : <button className="video-trigger" onClick={() => setPlaying(true)}><Play size={17} /> Play {name} walkthrough</button>; }
 export default function App() {
-  const lenisRef = useRef<Lenis | null>(null);
-
-  useEffect(() => {
-    // Initialize Lenis smooth scroll
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
-
-    // Sync Lenis with GSAP ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const updateLenis = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateLenis);
-
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-      gsap.ticker.remove(updateLenis);
-    };
-  }, []);
-
-  return (
-    <div className="bg-[#0A0A0F] min-h-screen">
-      <CustomCursor />
-      <Navigation lenisRef={lenisRef} />
-
-      <main>
-        <Hero />
-
-        {/* Gap between hero and first content section */}
-        <div style={{ height: '50vh' }} />
-
-        <About />
-
-        {/* Gap */}
-        <div style={{ height: '50vh' }} />
-
-        <Experience />
-
-        {/* Gap */}
-        <div style={{ height: '50vh' }} />
-
-        <Skills />
-
-        {/* Gap */}
-        <div style={{ height: '50vh' }} />
-
-        <Projects />
-
-        {/* Gap */}
-        <div style={{ height: '50vh' }} />
-
-        <Contact />
-      </main>
-
-      <Footer />
-    </div>
-  );
+  const [menu, setMenu] = useState(false);
+  return <>
+    <a className="skip" href="#main">Skip to content</a><header className="header"><nav className="nav wrap" aria-label="Main navigation"><a className="brand" href="#top"><span className="brand-mark">S<span>.</span></span><span>Muhammad Soban <small>AI & Backend Engineer</small></span></a><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="navigation" onClick={() => setMenu(!menu)} onKeyDown={e => { if (e.key === 'Escape') setMenu(false); }}>{menu ? <X /> : <Menu />}</button><div id="navigation" className={`nav-links ${menu ? 'open' : ''}`} onKeyDown={e => { if (e.key === 'Escape') setMenu(false); }}><a href="#work" onClick={() => setMenu(false)}>Work</a><a href="#experience" onClick={() => setMenu(false)}>Experience</a><a href="#skills" onClick={() => setMenu(false)}>Skills</a><a href="#contact" onClick={() => setMenu(false)}>Contact</a><a className="nav-resume" href={resume} download>Résumé <Download size={15}/></a></div></nav></header>
+    <main id="main"><section id="top" className="hero wrap"><div className="hero-copy"><p className="eyebrow">Muhammad Soban Bashir / Islamabad–Rawalpindi</p><h1>Building intelligent systems<span className="accent">.</span><br/>Engineering real-world solutions<span className="accent">.</span></h1><p className="hero-role">AI & Backend Engineer</p><p className="lead">I build practical AI applications and backend systems with Python, FastAPI, RAG and LLMs — from document intelligence to multi-tenant SaaS.</p><div className="actions"><a className="button primary" href="#work">View my work</a><a className="button secondary" href={resume} download>Download résumé <Download size={16}/></a><a className="text-link" href="#contact">Contact</a></div><div className="hero-social"><a href="https://github.com/Shanoo-Ai" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://linkedin.com/in/msb433" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><span>Open to AI & backend opportunities</span></div></div><div className="portrait-panel"><div className="portrait-caption"><span>Engineer profile</span><span>AI / Backend</span></div><img src="/images/portrait.webp" alt="Muhammad Soban Bashir" width="1254" height="1254" fetchPriority="high"/></div></section>
+      <section className="proof wrap" aria-label="Engineering highlights"><div><strong>30+</strong><span>property documents indexed<br/>Smart Patwari</span></div><div><strong>15+</strong><span>initial beta users<br/>Learnify</span></div><div><strong>&lt;300ms</strong><span>reported retrieval latency<br/>Learnify</span></div><div><strong>500+</strong><span>daily POS transactions<br/>designed capacity, Sotima</span></div></section>
+      <section id="work" className="section wrap"><div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Systems built for<br/><span>the real world</span></h2></div><p>Four projects spanning intelligent retrieval, learning software, retail operations and production infrastructure.</p></div><div>{projects.map((p, i) => <article className="project" key={p.name}><div className="project-index">0{i+1}<span>{p.status}</span></div><div><div className="project-heading"><div><p className="eyebrow">{p.type}</p><h3>{p.name}</h3></div>{p.url && <a className="external" href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} demo`}>Live demo <ArrowUpRight size={16}/></a>}</div><p className="project-intro">{p.intro}</p><div className="case-grid"><div><h4>The challenge</h4><p>{p.problem}</p></div><div><h4>My contribution</h4><p>{p.contribution}</p></div><div><h4>Evidence</h4><p>{p.outcome}</p></div></div><div className="architecture"><p>System overview</p><div className="flow">{p.flow.map((step, n) => <span key={step}>{n > 0 && <b aria-hidden="true">→</b>}{step}</span>)}</div></div><div className="project-footer"><span>{p.stack}</span>{p.video && <Demo src={p.video} name={p.name}/>}</div></div></article>)}</div></section>
+      <section id="experience" className="section section-tint"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">Experience</p><h2>Engineering with<br/><span>business context</span></h2></div><p>Building software around the people and processes that use it.</p></div><div className="experience-card"><div><p className="eyebrow">June 2024 — September 2024</p><h3>Orbit Systems</h3><p>Backend / Data Developer · Contract</p></div><div><p>Developed an internal mobile shop management system with Oracle APEX and SQL, supporting 10+ daily active staff members.</p><ul><li>Built operational dashboards covering 5+ business metrics, including revenue, inventory turnover and sales trends.</li><li>Created brand sales analysis charts, reducing manual inventory review time by an estimated 40%.</li></ul></div></div><div className="education"><span>Education</span><div><strong>BS in Computer Science</strong><p>PMAS Arid Agriculture University · Graduated June 2026 · CGPA 3.12</p></div></div></div></section>
+      <section id="skills" className="section wrap"><div className="section-heading"><div><p className="eyebrow">Capabilities</p><h2>Tools for the<br/><span>whole system</span></h2></div><p>From a question in a document to a deployed API and the interface that makes it useful.</p></div><div className="skills-grid">{skills.map(([name, list]) => <div className="skill" key={name}><h3>{name}</h3><p>{list}</p></div>)}</div></section>
+      <section id="contact" className="contact"><div className="wrap contact-inner"><div><p className="eyebrow">Let's work together</p><h2>Have a problem worth<br/><span>solving?</span></h2><p>I’m interested in AI and backend engineering opportunities where thoughtful systems can make a tangible difference.</p><a className="button primary" href="mailto:soban.bscs@gmail.com">Email me</a></div><div className="contact-details"><a href="mailto:soban.bscs@gmail.com">soban.bscs@gmail.com</a><a href="tel:+923125621477">+92 312 5621477</a><span>Islamabad / Rawalpindi, Pakistan</span><a href="https://linkedin.com/in/msb433" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a><a href="https://github.com/Shanoo-Ai" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a><a href={resume} download>Download résumé <Download size={16}/></a></div></div></section>
+    </main><footer className="wrap footer"><span>© {new Date().getFullYear()} Muhammad Soban Bashir</span><span>Built with care in Pakistan</span><a href="#top">Back to top ↑</a></footer>
+  </>;
 }
